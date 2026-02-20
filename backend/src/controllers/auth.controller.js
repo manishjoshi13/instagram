@@ -32,7 +32,7 @@ async function registerController(req,res){
     
 
     
-    let token=jwt.sign({id:newUser._id},process.env.JWT_SECRET,{expiresIn:'3d'})
+    let token=jwt.sign({id:newUser._id,username:newUser.username},process.env.JWT_SECRET,{expiresIn:'3d'})
     res.cookie("token",token)
     res.status(201).json({
         msg:"new user created",
@@ -68,7 +68,7 @@ async function loginController(req,res){
             msg:"wrong password"
         })
     }
-     let token=jwt.sign({id:user._id},process.env.JWT_SECRET,{expiresIn:'3d'})
+     let token=jwt.sign({id:user._id,username:user.username},process.env.JWT_SECRET,{expiresIn:'3d'})
     res.cookie("token",token)
     res.status(201).json({
         msg:"user logged in",
