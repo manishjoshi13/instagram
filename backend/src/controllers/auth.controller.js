@@ -5,14 +5,13 @@ let bcrypt=require("bcrypt")
 
 // Post /api/auth/register
 
-
 async function registerController(req,res){
     let {username,email,password,bio,profile_pic}=req.body
     
     let checkExistence=await userModel.findOne({$or:[
         {username},{email}
     ]})
-    if(checkExistence && (email ||username)){
+    if(checkExistence && (email || username)){
         if(checkExistence.username===username){
             return res.status(409).json({
                 msg:"Username already exists"
@@ -47,18 +46,14 @@ async function registerController(req,res){
     })
 
 }
-
 // Post /api/auth/login
-
-
-
 
 async function loginController(req,res){
     let {username,email,password}=req.body
     let user=await userModel.findOne({$or:[
         {email},
         {username}]
-    })
+    }).select("+password")
     if(!user){
         return res.status(400).json({msg:"user doesnt exist"})
     }
@@ -72,11 +67,16 @@ async function loginController(req,res){
     res.cookie("token",token)
     res.status(201).json({
         msg:"user logged in",
-        user
+        user:{
+            email:user.email,
+            username:user.username,
+            bio:user.bio,
+            profile_pic:user.profile_pic
+
+        }
     })
 
 }
-
 
 // Post /api/auth/logout
 
@@ -86,4 +86,10 @@ async function logoutController(req,res){
 
 }
 
-module.exports={registerController,loginController,logoutController}
+async function getmeController(req,res){
+    let id=req.user.id
+    let user=await userModel.findById(id)
+    res.status(200).json({user})
+
+}
+module.exports={registerController,loginController,logoutController,getmeController}

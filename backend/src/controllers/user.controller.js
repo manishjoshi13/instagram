@@ -61,5 +61,35 @@ async function unfollowController(req,res){
     })
 
 }
+async function pendingRequestsController(req,res){
+    let user=req.user.username
+    
+    let requests=await followModel.find({followee:user,state:"pending"})
+    res.status(200).json({
+        msg:"all pending requests",
+        requests,
+       
 
-module.exports={followController,unfollowController}
+    })
+    
+}
+async function statusUpdateController(req,res){
+    let user=req.user.username
+    let usernameToAproove=req.params.username
+    let userExists=await userModel.findOne({username:usernameToAproove})
+    if(!userExists){
+        return res.status(400).json({
+            msg:"user doesnt exists"
+        })
+    }
+
+    let requests=await followModel.findOneAndUpdate({followee:user,follower:usernameToAproove,state:"pending"},{state:req.body.state},{new:true})
+    res.status(200).json({
+        msg:"all pending requests",
+        requests
+
+    })
+    
+}
+
+module.exports={followController,unfollowController,pendingRequestsController,statusUpdateController}

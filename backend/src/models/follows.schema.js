@@ -10,7 +10,12 @@ let followSchema=new mongoose.Schema({
         type:String,
         required:true,
     },
-   
+   state:{
+    type:String,
+    
+    enum:["pending","approved","rejected"],
+    default:"pending",
+   }
     
 },{ timestamps:true})
 followSchema.index({follower:1,followee:1},{unique:true})
