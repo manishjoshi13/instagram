@@ -113,6 +113,7 @@ async function unlikeController(req,res){
 
 async function getPostFeed(req,res){
     const posts=await postModel.find().populate("user")
+    .map(async(post))
     res.status(200).json({
         message:"post fetched success",
         posts

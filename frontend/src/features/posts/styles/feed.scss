@@ -1,0 +1,17 @@
+main {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.postContainer {
+  display: flex;
+ 
+  gap: 30px;
+  flex-direction: column;
+ 
+  align-items: center;
+  width: 100%;
+  
+}
